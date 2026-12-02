@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER // SYNAPSE — Next-Gen Cybernetic Enhancement</title>
+
+  <!-- Google Fonts: Orbitron (Headers), Space Grotesk (Body), JetBrains Mono (HUD Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070A',
+            void: '#090D14',
+            panel: '#0D131F',
+            cyan: {
+              cyber: '#00F3FF',
+              dim: 'rgba(0, 243, 255, 0.15)',
+            },
+            crimson: {
+              neon: '#FF003C',
+              dim: 'rgba(255, 0, 60, 0.15)',
+            },
+            titanium: '#8A99AD',
+            chrome: '#E2E8F0',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          backgroundImage: {
+            'cyber-grid': 'linear-gradient(to right, rgba(0, 243, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 243, 255, 0.05) 1px, transparent 1px)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00F3FF;
+    }
+
+    body {
+      background-color: #05070A;
+      color: #E2E8F0;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Cyber Clipped Corners */
+    .clip-cyber {
+      clip-path: polygon(
+        16px 0,
+        100% 0,
+        100% calc(100% - 16px),
+        calc(100% - 16px) 100%,
+        0 100%,
+        0 16px
+      );
+    }
+
+    .clip-cyber-sm {
+      clip-path: polygon(
+        10px 0,
+        100% 0,
+        100% calc(100% - 10px),
+        calc(100% - 10px) 100%,
+        0 100%,
+        0 10px
+      );
+    }
+
+    .clip-cyber-btn {
+      clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+      );
+    }
+
+    /* Glassmorphism & HUD Borders */
+    .hud-card {
+      background: linear-gradient(145deg, rgba(13, 19, 31, 0.85) 0%, rgba(5, 7, 10, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 243, 255, 0.18);
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hud-card:hover {
+      border-color: rgba(0, 243, 255, 0.65);
+      box-shadow: 0 0 25px rgba(0, 243, 255, 0.12), inset 0 0 15px rgba(0, 243, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* Scanline Hover Effect */
+    .scanline-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 243, 255, 0.08) 50%,
+        transparent 100%
+      );
+      background-size: 100% 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .hud-card:hover .scanline-overlay {
+      opacity: 1;
+      animation: scanMove 4s linear infinite;
+    }
+
+    @keyframes scanMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100px; }
+    }
+
+    /* Glitch Headline Effect */
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+    }
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.8;
+    }
+    .glitch-text::before {
+      color: #00F3FF;
+      z-index: -1;
+      animation: glitch-anim-1 3.5s infinite linear alternate-reverse;
+    }
+    .glitch-text::after {
+      color: #FF003C;
+      z-index: -2;
+      animation: glitch-anim-2 2.8s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0%, 92%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+      94% { transform: translate(-3px, 1px); clip-path: inset(15% 0 60% 0); }
+      96% { transform: translate(3px, -1px); clip-path: inset(50% 0 20% 0); }
+      98% { transform: translate(-2px, 2px); clip-path: inset(75% 0 5% 0); }
+    }
+
+    @keyframes glitch-anim-2 {
+      0%, 90%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+      92% { transform: translate(3px, -2px); clip-path: inset(60% 0 15% 0); }
+      95% { transform: translate(-3px, 1px); clip-path: inset(25% 0 55% 0); }
+      97% { transform: translate(2px, -1px); clip-path: inset(5% 0 80% 0); }
+    }
+
+    /* Pulse Ring for Interactive Anatomy Nodes */
+    @keyframes pulseNode {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      50% { transform: scale(1.45); opacity: 0.25; }
+      100% { transform: scale(0.95); opacity: 0.9; }
+    }
+    .node-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseNode 2.4s infinite ease-in-out;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].cyber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(138, 153, 173, 0.2);
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+    }
+    input[type="range"].cyber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: #00F3FF;
+      border: 2px solid #05070A;
+      box-shadow: 0 0 10px #00F3FF;
+      cursor: pointer;
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    }
+    input[type="range"].cyber-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      background: #00F3FF;
+      border: 2px solid #05070A;
+      box-shadow: 0 0 10px #00F3FF;
+      cursor: pointer;
+      border-radius: 0;
+    }
+
+    /* Ticker Marquee */
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-cyber selection:text-obsidian">
+
+  <!-- Interactive Background Canvas (Neural Mesh & Data Pulses) -->
+  <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Subtle Radial Vignette & Grid Overlay -->
+  <div class="fixed inset-0 bg-cyber-grid bg-[size:48px_48px] pointer-events-none z-0 opacity-60"></div>
+  <div class="fixed inset-0 pointer-events-none z-0" style="background: radial-gradient(circle at 50% 35%, transparent 0%, #05070A 88%);"></div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HUD NAVIGATION BAR -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-cyan-cyber/20 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Emblem -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 clip-cyber-sm bg-cyan-cyber/10 border border-cyan-cyber flex items-center justify-center relative overflow-hidden group-hover:bg-cyan-cyber/20 transition">
+            <svg class="w-6 h-6 text-cyan-cyber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <circle cx="12" cy="12" r="3" fill="#00F3FF"></circle>
+              <line x1="12" y1="2" x2="12" y2="9"></line>
+              <line x1="21" y1="17" x2="14.6" y2="13.5"></line>
+              <line x1="3" y1="17" x2="9.4" y2="13.5"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold tracking-wider text-base sm:text-lg text-white flex items-center gap-1.5">
+              AETHER <span class="text-cyan-cyber">//</span> SYNAPSE
+            </div>
+            <div class="font-mono text-[10px] tracking-[0.2em] text-titanium uppercase">
+              BIO-CYBERNETIC CORP
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest uppercase">
+          <a href="#blueprint" class="text-titanium hover:text-cyan-cyber transition flex items-center gap-1.5">
+            <span class="text-cyan-cyber/60">01.</span> ANATOMY_SCAN
+          </a>
+          <a href="#modules" class="text-titanium hover:text-cyan-cyber transition flex items-center gap-1.5">
+            <span class="text-cyan-cyber/60">02.</span> AUGMENTATIONS
+          </a>
+          <a href="#simulator" class="text-titanium hover:text-cyan-cyber transition flex items-center gap-1.5">
+            <span class="text-cyan-cyber/60">03.</span> NEURAL_SYNC
+          </a>
+        </nav>
+
+        <!-- Live Telemetry & CTA -->
+        <div class="hidden lg:flex items-center gap-5">
+          <div class="text-right font-mono text-[11px] leading-tight border-r border-titanium/20 pr-4">
+            <div class="text-cyan-cyber flex items-center justify-end gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-cyber animate-ping"></span>
+              SYS.ONLINE // <span id="hud-clock">00:00:00</span>
+            </div>
+            <div class="text-titanium/70">LAT 35.6762° N // LON 139.6503° E</div>
+          </div>
+          <button onclick="openLinkModal()" class="clip-cyber-btn bg-cyan-cyber/10 hover:bg-cyan-cyber text-cyan-cyber hover:text-obsidian border border-cyan-cyber font-display font-bold text-xs tracking-widest px-5 py-2.5 transition duration-300 shadow-[0_0_15px_rgba(0,243,255,0.2)]">
+            INITIALIZE LINK
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded border border-cyan-cyber/30 text-cyan-cyber hover:bg-cyan-cyber/10 transition">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-cyan-cyber/20 bg-obsidian/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4">
+      <div class="font-mono text-[11px] text-cyan-cyber flex justify-between border-b border-titanium/15 pb-2">
+        <span>STATUS: OPTIMAL</span>
+        <span id="mobile-hud-clock">00:00:00 UTC</span>
+      </div>
+      <nav class="flex flex-col space-y-3 font-mono text-sm tracking-wider">
+        <a href="#blueprint" class="mobile-nav-link text-chrome hover:text-cyan-cyber py-1.5">01 // ANATOMY_SCAN</a>
+        <a href="#modules" class="mobile-nav-link text-chrome hover:text-cyan-cyber py-1.5">02 // AUGMENTATIONS</a>
+        <a href="#simulator" class="mobile-nav-link text-chrome hover:text-cyan-cyber py-1.5">03 // NEURAL_SYNC</a>
+      </nav>
+      <button onclick="openLinkModal()" class="w-full clip-cyber-btn bg-cyan-cyber text-obsidian font-display font-bold text-xs tracking-widest py-3.5 uppercase">
+        INITIALIZE LINK
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- LIVE BIOMETRIC STATUS TICKER -->
+  <!-- ===================================================================== -->
+  <div class="relative z-10 border-b border-cyan-cyber/15 bg-void/90 overflow-hidden py-1.5">
+    <div class="animate-ticker font-mono text-[11px] tracking-widest text-titanium flex items-center gap-10">
+      <span class="flex items-center gap-2"><span class="text-cyan-cyber">◆</span> CORTEX-OS v9.4.2 FIRMWARE DEPLOYED</span>
+      <span class="flex items-center gap-2"><span class="text-crimson-neon">▲</span> ZERO-LATENCY SYNAPTIC BRIDGING: 0.14ms</span>
+      <span class="flex items-center gap-2"><span class="text-cyan-cyber">◆</span> BIO-REJECTION RATE: &lt; 0.002% WITH NEURO-STABILIZER</span>
+      <span class="flex items-center gap-2"><span class="text-cyan-cyber">◆</span> TITANIUM-CARBON CHASSIS GRADE-V CERTIFIED</span>
+      <span class="flex items-center gap-2"><span class="text-crimson-neon">▲</span> NEO-TOKYO &amp; ZURICH CLINIC SLOTS: OPEN</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="flex items-center gap-2"><span class="text-cyan-cyber">◆</span> CORTEX-OS v9.4.2 FIRMWARE DEPLOYED</span>
+      <span class="flex items-center gap-2"><span class="text-crimson-neon">▲</span> ZERO-LATENCY SYNAPTIC BRIDGING: 0.14ms</span>
+      <span class="flex items-center gap-2"><span class="text-cyan-cyber">◆</span> BIO-REJECTION RATE: &lt; 0.002% WITH NEURO-STABILIZER</span>
+      <span class="flex items-center gap-2"><span class="text-cyan-cyber">◆</span> TITANIUM-CARBON CHASSIS GRADE-V CERTIFIED</span>
+      <span class="flex items-center gap-2"><span class="text-crimson-neon">▲</span> NEO-TOKYO &amp; ZURICH CLINIC SLOTS: OPEN</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10">
+
+    <!-- =================================================================== -->
+    <!-- HERO SECTION + INTERACTIVE CYBERNETIC ANATOMY INSPECTOR -->
+    <!-- =================================================================== -->
+    <section id="blueprint" class="pt-10 pb-20 lg:pt-16 lg:pb-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column: Asymmetric HUD-Framed Hero Copy (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Top Tagline Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-cyber/30 bg-cyan-cyber/5 font-mono text-xs text-cyan-cyber">
+            <span class="w-2 h-2 rounded-full bg-crimson-neon animate-pulse"></span>
+            <span>GEN-IV HUMAN EVOLUTION PROTOCOL</span>
+          </div>
+
+          <!-- Glitch Display Headline -->
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.08] tracking-tight text-white uppercase">
+            TRANSCEND <br />
+            <span class="glitch-text text-transparent bg-clip-text bg-gradient-to-r from-cyan-cyber via-white to-cyan-cyber" data-text="BIOLOGICAL">BIOLOGICAL</span> <br />
+            LIMITS.
+          </h1>
+
+          <p class="text-titanium text-base sm:text-lg max-w-2xl leading-relaxed font-normal">
+            AETHER // SYNAPSE engineers military-grade neural interfaces, sub-dermal titanium armor, and synthetic ocular arrays. Seamless integration between human consciousness and quantum silicon.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <button onclick="openLinkModal()" class="clip-cyber-btn bg-cyan-cyber hover:bg-white text-obsidian font-display font-bold text-sm tracking-widest px-8 py-4 transition duration-300 shadow-[0_0_25px_rgba(0,243,255,0.4)] flex items-center justify-center gap-3 group">
+              <span>INITIALIZE NEURAL LINK</span>
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+
+            <a href="#simulator" class="clip-cyber-btn border border-titanium/40 hover:border-crimson-neon bg-panel/70 hover:bg-crimson-neon/10 text-chrome hover:text-white font-mono text-xs tracking-widest px-7 py-4 transition duration-300 flex items-center justify-center gap-2.5">
+              <span class="w-2 h-2 bg-crimson-neon"></span>
+              RUN COMPATIBILITY SIM
+            </a>
+          </div>
+
+          <!-- HUD Telemetry Metrics Strip -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-titanium/15">
+            <div>
+              <div class="font-mono text-[11px] text-titanium uppercase">SYNAPTIC LATENCY</div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-cyan-cyber mt-0.5">0.14<span class="text-xs text-titanium ml-1">ms</span></div>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] text-titanium uppercase">TENSILE YIELD</div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">4,850<span class="text-xs text-titanium ml-1">MPa</span></div>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] text-titanium uppercase">NEURAL BANDWIDTH</div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-crimson-neon mt-0.5">12.8<span class="text-xs text-titanium ml-1">Tb/s</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Cybernetic Anatomy Inspector (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="hud-card clip-cyber p-5 sm:p-6">
+            <div class="scanline-overlay"></div>
+
+            <!-- Blueprint Header -->
+            <div class="flex items-center justify-between border-b border-cyan-cyber/20 pb-3 mb-4">
+              <div>
+                <span class="font-mono text-[10px] text-cyan-cyber tracking-widest block">INTERACTIVE SCHEMATIC</span>
+                <h2 class="font-display font-bold text-sm sm:text-base text-white tracking-wider">CYBER-CHASSIS MK-IX</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-cyan-cyber/10 border border-cyan-cyber/30 font-mono text-[10px] text-cyan-cyber">
+                CLICK NODES
+              </span>
+            </div>
+
+            <!-- Interactive SVG Blueprint + Live Node Telemetry -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <!-- SVG Cyborg Torso/Cranial Schematic (7 cols on sm+) -->
+              <div class="sm:col-span-7 relative flex items-center justify-center bg-obsidian/70 rounded-lg border border-titanium/15 p-3">
+                <svg id="cyborg-blueprint-svg" viewBox="0 0 260 360" class="w-full max-w-[240px] h-auto select-none">
+                  <defs>
+                    <linearGradient id="cyberBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#00F3FF" stop-opacity="0.22" />
+                      <stop offset="50%" stop-color="#0D131F" stop-opacity="0.6" />
+                      <stop offset="100%" stop-color="#FF003C" stop-opacity="0.2" />
+                    </linearGradient>
+                    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                  </defs>
+
+                  <!-- HUD Reticle Rings -->
+                  <circle cx="130" cy="180" r="115" fill="none" stroke="rgba(0,243,255,0.12)" stroke-width="1" stroke-dasharray="4 6" />
+                  <circle cx="130" cy="180" r="88" fill="none" stroke="rgba(255,0,60,0.12)" stroke-width="1" stroke-dasharray="12 4" />
+                  <line x1="15" y1="180" x2="245" y2="180" stroke="rgba(0,243,255,0.1)" stroke-width="1" />
+                  <line x1="130" y1="15" x2="130" y2="345" stroke="rgba(0,243,255,0.1)" stroke-width="1" />
+
+                  <!-- Stylized Cyborg Cranium & Torso Wireframe Silhouette -->
+                  <!-- Head / Cranium -->
+                  <path d="M102 52 C102 30, 158 30, 158 52 L162 84 L148 106 L112 106 L98 84 Z" fill="url(#cyberBodyGrad)" stroke="#00F3FF" stroke-width="1.5" />
+                  <!-- Visor Line -->
+                  <path d="M103 66 L122 72 L138 72 L157 66" fill="none" stroke="#FF003C" stroke-width="2" />
+                  <!-- Neck Cervical Pistons -->
+                  <line x1="118" y1="106" x2="114" y2="130" stroke="#8A99AD" stroke-width="3" />
+                  <line x1="142" y1="106" x2="146" y2="130" stroke="#8A99AD" stroke-width="3" />
+                  <line x1="130" y1="106" x2="130" y2="134" stroke="#00F3FF" stroke-width="2" />
+
+                  <!-- Shoulders & Ribcage Sub-dermal Plating -->
+                  <path d="M62 142 L95 130 L165 130 L198 142 L214 195 L192 205 L178 168 L170 255 L146 285 L114 285 L90 255 L82 168 L68 205 L46 195 Z" fill="url(#cyberBodyGrad)" stroke="#00F3FF" stroke-width="1.4" />
+
+                  <!-- Cybernetic Spine & Core Reactor -->
+                  <polygon points="130,148 148,168 130,192 112,168" fill="rgba(0,243,255,0.15)" stroke="#00F3FF" stroke-width="1.5" />
+                  <circle cx="130" cy="170" r="6" fill="#00F3FF" filter="url(#glowCyan)" />
+                  <line x1="130" y1="192" x2="130" y2="285" stroke="#00F3FF" stroke-width="2" stroke-dasharray="4 3" />
+
+                  <!-- Left & Right Cybernetic Arms -->
+                  <path d="M52 200 L38 265 L48 325 L62 322 L58 265 L68 208" fill="rgba(138,153,173,0.12)" stroke="#8A99AD" stroke-width="1.4" />
+                  <path d="M208 200 L222 265 L212 325 L198 322 L202 265 L192 208" fill="rgba(138,153,173,0.12)" stroke="#8A99AD" stroke-width="1.4" />
+
+                  <!-- ======================================================= -->
+                  <!-- INTERACTIVE ANATOMY HOTSPOT NODES -->
+                  <!-- ======================================================= -->
+                  <!-- Node 1: Optical HUD Cortex (Eye/Visor) -->
+                  <g class="anatomy-node cursor-pointer" data-node="optics" onclick="selectAnatomyNode('optics')">
+                    <circle cx="144" cy="68" r="14" fill="rgba(0,243,255,0.15)" class="node-pulse" />
+                    <circle cx="144" cy="68" r="6" fill="#00F3FF" stroke="#05070A" stroke-width="1.5" />
+                    <line x1="150" y1="68" x2="195" y2="48" stroke="#00F3FF" stroke-width="1" />
+                    <text x="198" y="51" fill="#00F3FF" font-family="JetBrains Mono" font-size="9" font-weight="bold">OPT-01</text>
+                  </g>
+
+                  <!-- Node 2: Neural Lace v4.2 (Cranium) -->
+                  <g class="anatomy-node cursor-pointer" data-node="neural" onclick="selectAnatomyNode('neural')">
+                    <circle cx="114" cy="48" r="14" fill="rgba(255,0,60,0.2)" class="node-pulse" />
+                    <circle cx="114" cy="48" r="6" fill="#FF003C" stroke="#05070A" stroke-width="1.5" />
+                    <line x1="108" y1="48" x2="62" y2="34" stroke="#FF003C" stroke-width="1" />
+                    <text x="20" y="37" fill="#FF003C" font-family="JetBrains Mono" font-size="9" font-weight="bold">NRL-04</text>
+                  </g>
+
+                  <!-- Node 3: Titanium Sub-Dermal Chassis (Chest Core) -->
+                  <g class="anatomy-node cursor-pointer" data-node="chassis" onclick="selectAnatomyNode('chassis')">
+                    <circle cx="130" cy="170" r="16" fill="rgba(0,243,255,0.18)" class="node-pulse" />
+                    <circle cx="130" cy="170" r="6" fill="#00F3FF" stroke="#05070A" stroke-width="1.5" />
+                    <line x1="136" y1="170" x2="195" y2="145" stroke="#00F3FF" stroke-width="1" />
+                    <text x="198" y="148" fill="#00F3FF" font-family="JetBrains Mono" font-size="9" font-weight="bold">CHS-09</text>
+                  </g>
+
+                  <!-- Node 4: Kinetic Reflex Actuators (Arm/Forearm) -->
+                  <g class="anatomy-node cursor-pointer" data-node="actuators" onclick="selectAnatomyNode('actuators')">
+                    <circle cx="48" cy="255" r="14" fill="rgba(255,0,60,0.2)" class="node-pulse" />
+                    <circle cx="48" cy="255" r="6" fill="#FF003C" stroke="#05070A" stroke-width="1.5" />
+                    <line x1="54" y1="255" x2="96" y2="298" stroke="#FF003C" stroke-width="1" />
+                    <text x="78" y="312" fill="#FF003C" font-family="JetBrains Mono" font-size="9" font-weight="bold">ACT-07</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Live Node Telemetry Readout Panel (5 cols on sm+) -->
+              <div class="sm:col-span-5 flex flex-col justify-between space-y-3 bg-obsidian/80 border border-cyan-cyber/20 rounded-lg p-3.5">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span id="node-code" class="font-mono text-[10px] text-crimson-neon font-bold tracking-widest">NODE // NRL-04</span>
+                    <span id="node-status" class="font-mono text-[10px] text-cyan-cyber">ACTIVE</span>
+                  </div>
+                  <h3 id="node-title" class="font-display font-bold text-sm text-white mt-1">
+                    NEURAL LACE v4.2
+                  </h3>
+                  <p id="node-desc" class="text-xs text-titanium mt-1.5 leading-relaxed">
+                    Direct cortical-mesh transceiver enabling sub-millisecond cognitive acceleration and encrypted cloud memory backup.
+                  </p>
+                </div>
+
+                <!-- Specs Table -->
+                <div class="space-y-2 pt-2 border-t border-titanium/15 font-mono text-[11px]">
+                  <div class="flex justify-between">
+                    <span class="text-titanium">POWER DRAW:</span>
+                    <span id="node-power" class="text-cyan-cyber font-semibold">145 mW</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-titanium">SYNC LOAD:</span>
+                    <span id="node-load" class="text-white font-semibold">18.4%</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-titanium">ALLOY / BIO:</span>
+                    <span id="node-material" class="text-chrome">Graphene-Gold</span>
+                  </div>
+                </div>
+
+                <!-- Quick Selector Pills -->
+                <div class="grid grid-cols-2 gap-1.5 pt-1">
+                  <button onclick="selectAnatomyNode('neural')" id="btn-node-neural" class="node-pill-btn text-[10px] font-mono py-1.5 px-2 rounded border border-crimson-neon bg-crimson-neon/20 text-white transition">
+                    NRL-04
+                  </button>
+                  <button onclick="selectAnatomyNode('optics')" id="btn-node-optics" class="node-pill-btn text-[10px] font-mono py-1.5 px-2 rounded border border-titanium/25 text-titanium hover:border-cyan-cyber hover:text-cyan-cyber transition">
+                    OPT-01
+                  </button>
+                  <button onclick="selectAnatomyNode('chassis')" id="btn-node-chassis" class="node-pill-btn text-[10px] font-mono py-1.5 px-2 rounded border border-titanium/25 text-titanium hover:border-cyan-cyber hover:text-cyan-cyber transition">
+                    CHS-09
+                  </button>
+                  <button onclick="selectAnatomyNode('actuators')" id="btn-node-actuators" class="node-pill-btn text-[10px] font-mono py-1.5 px-2 rounded border border-titanium/25 text-titanium hover:border-cyan-cyber hover:text-cyan-cyber transition">
+                    ACT-07
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BENTO GRID: CORE AUGMENTATION MODULES -->
+    <!-- =================================================================== -->
+    <section id="modules" class="py-20 border-t border-cyan-cyber/15 bg-void/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <div class="font-mono text-xs text-cyan-cyber tracking-[0.2em] uppercase mb-2">
+              02 // HARDWARE CATALOG
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide">
+              MODULAR AUGMENTATION SUITE
+            </h2>
+          </div>
+          <p class="text-titanium text-sm max-w-md">
+            Engineered with self-healing bio-polymers and zero-rejection nanite coatings. Select any module to inspect tactical specifications.
+          </p>
+        </div>
+
+        <!-- Bento Grid Layout (12-column responsive) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+          <!-- Bento Item 1: Neural Interfaces (Large 7 cols) -->
+          <div class="md:col-span-7 hud-card clip-cyber p-6 sm:p-8 flex flex-col justify-between group">
+            <div class="scanline-overlay"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded bg-cyan-cyber/10 border border-cyan-cyber/30 font-mono text-xs text-cyan-cyber">
+                  SERIES // CORTEX-X
+                </span>
+                <span class="font-mono text-xs text-titanium">LATENCY: 0.14ms</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                <!-- Custom SVG Cybernetic Neural Chip -->
+                <div class="w-20 h-20 shrink-0 rounded-xl bg-obsidian border border-cyan-cyber/40 flex items-center justify-center shadow-[0_0_20px_rgba(0,243,255,0.15)]">
+                  <svg class="w-11 h-11 text-cyan-cyber" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="12" y="12" width="24" height="24" rx="3" />
+                    <rect x="18" y="18" width="12" height="12" fill="rgba(0,243,255,0.2)" />
+                    <path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6" />
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-cyan-cyber transition">
+                    SYNAPTIC NEURAL INTERFACES
+                  </h3>
+                  <p class="text-titanium text-sm mt-2 leading-relaxed">
+                    Bi-directional neuro-bridge woven directly into the prefrontal cortex. Execute instantaneous machine control, multi-threaded cognitive processing, and military-grade encrypted telemetry.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-titanium/15 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+              <div class="flex items-center gap-4">
+                <span class="text-chrome">THRUPUT: <strong class="text-cyan-cyber">12.8 Tb/s</strong></span>
+                <span class="text-chrome">DRAW: <strong class="text-white">145 mW</strong></span>
+              </div>
+              <button onclick="openModuleDetail('SYNAPTIC NEURAL INTERFACES', 'CORTEX-X // v4.2', 'Full-duplex neural bus utilizing 16,384 graphene micro-filaments. Includes built-in ICE firewall against external intrusion.', '145 mW', '99.98%')" class="text-cyan-cyber hover:underline flex items-center gap-1 cursor-pointer">
+                INSPECT SPECS <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento Item 2: Ocular Optics (5 cols) -->
+          <div class="md:col-span-5 hud-card clip-cyber p-6 sm:p-8 flex flex-col justify-between group">
+            <div class="scanline-overlay"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded bg-crimson-neon/10 border border-crimson-neon/30 font-mono text-xs text-crimson-neon">
+                  SERIES // KIRO-OPTIC
+                </span>
+                <span class="font-mono text-xs text-titanium">ZOOM: 40x</span>
+              </div>
+
+              <div class="w-16 h-16 rounded-xl bg-obsidian border border-crimson-neon/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(255,0,60,0.15)]">
+                <svg class="w-9 h-9 text-crimson-neon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 24C9 14 16 10 24 10s15 4 20 14c-5 10-12 14-20 14S9 34 4 24z" />
+                  <circle cx="24" cy="24" r="7" />
+                  <circle cx="24" cy="24" r="2.5" fill="#FF003C" />
+                  <path d="M24 13v3M24 32v3M13 24h3M32 24h3" />
+                </svg>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white group-hover:text-crimson-neon transition">
+                MULTI-SPECTRUM OCULAR OPTICS
+              </h3>
+              <p class="text-titanium text-sm mt-2 leading-relaxed">
+                Full-spectrum thermal, night-vision, and micro-telemetry HUD overlay projected directly onto synthetic retinas with zero motion blur.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-titanium/15 flex items-center justify-between font-mono text-xs">
+              <span class="text-chrome">RES: <strong class="text-crimson-neon">16K RETINAL</strong></span>
+              <button onclick="openModuleDetail('MULTI-SPECTRUM OCULAR OPTICS', 'KIRO-OPTIC // MK-IV', 'Dual-iris synthetic optics with automated threat-tagging, lidar distance mapping, and 40x lossless optical zoom.', '95 mW', '99.95%')" class="text-crimson-neon hover:underline flex items-center gap-1 cursor-pointer">
+                INSPECT SPECS <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento Item 3: Bio-Synthetic Limbs (5 cols) -->
+          <div class="md:col-span-5 hud-card clip-cyber p-6 sm:p-8 flex flex-col justify-between group">
+            <div class="scanline-overlay"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded bg-cyan-cyber/10 border border-cyan-cyber/30 font-mono text-xs text-cyan-cyber">
+                  SERIES // TITAN-LIMB
+                </span>
+                <span class="font-mono text-xs text-titanium">TORQUE: 680 Nm</span>
+              </div>
+
+              <div class="w-16 h-16 rounded-xl bg-obsidian border border-cyan-cyber/40 flex items-center justify-center mb-5">
+                <svg class="w-9 h-9 text-cyan-cyber" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16 8l12 6 4 14-8 12-10-4 2-12-6-10 6-6z" />
+                  <circle cx="24" cy="20" r="3" fill="#00F3FF" />
+                  <line x1="24" y1="23" x2="22" y2="34" />
+                </svg>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white group-hover:text-cyan-cyber transition">
+                BIO-SYNTHETIC KINETIC LIMBS
+              </h3>
+              <p class="text-titanium text-sm mt-2 leading-relaxed">
+                Myomer fiber-bundle musculature paired with haptic tactile sensors. Delivers 4.5x baseline human strength with surgical micro-dexterity.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-titanium/15 flex items-center justify-between font-mono text-xs">
+              <span class="text-chrome">REFLEX: <strong class="text-cyan-cyber">+340%</strong></span>
+              <button onclick="openModuleDetail('BIO-SYNTHETIC KINETIC LIMBS', 'TITAN-LIMB // PRO', 'Carbon-titanium endoskeleton driven by electro-active polymer muscles with full pressure and temperature sensory feedback.', '310 mW', '99.91%')" class="text-cyan-cyber hover:underline flex items-center gap-1 cursor-pointer">
+                INSPECT SPECS <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento Item 4: Sub-Dermal Armor (Large 7 cols) -->
+          <div class="md:col-span-7 hud-card clip-cyber p-6 sm:p-8 flex flex-col justify-between group">
+            <div class="scanline-overlay"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded bg-crimson-neon/10 border border-crimson-neon/30 font-mono text-xs text-crimson-neon">
+                  SERIES // AEGIS-WEAVE
+                </span>
+                <span class="font-mono text-xs text-titanium">BALLISTIC RATING: NIJ-IV+</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                <div class="w-20 h-20 shrink-0 rounded-xl bg-obsidian border border-crimson-neon/40 flex items-center justify-center shadow-[0_0_20px_rgba(255,0,60,0.15)]">
+                  <svg class="w-11 h-11 text-crimson-neon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="24 4 40 12 40 26 24 44 8 26 8 12 24 4" />
+                    <polygon points="24 12 33 17 33 25 24 36 15 25 15 17 24 12" fill="rgba(255,0,60,0.15)" />
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-crimson-neon transition">
+                    SUB-DERMAL TITANIUM CHASSIS
+                  </h3>
+                  <p class="text-titanium text-sm mt-2 leading-relaxed">
+                    Articulated hexagonal graphene-titanium weave implanted beneath the epidermis. Disperses kinetic impacts and thermal radiation while remaining completely invisible to the naked eye.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-titanium/15 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+              <div class="flex items-center gap-4">
+                <span class="text-chrome">MASS ADD: <strong class="text-crimson-neon">+3.8 kg</strong></span>
+                <span class="text-chrome">DRAW: <strong class="text-white">80 mW</strong></span>
+              </div>
+              <button onclick="openModuleDetail('SUB-DERMAL TITANIUM CHASSIS', 'AEGIS-WEAVE // IX', 'Non-Newtonian shear-thickening gel layered over Grade-V micro-plated titanium mesh. Protects vital organs without restricting mobility.', '80 mW', '99.97%')" class="text-crimson-neon hover:underline flex items-center gap-1 cursor-pointer">
+                INSPECT SPECS <span>→</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE COMPATIBILITY & NEURAL SYNC SIMULATOR -->
+    <!-- =================================================================== -->
+    <section id="simulator" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="hud-card clip-cyber p-6 sm:p-10 lg:p-12 border-cyan-cyber/30">
+        <div class="scanline-overlay"></div>
+
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-titanium/20 pb-8 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-xs text-crimson-neon tracking-widest uppercase mb-2">
+              <span class="w-2 h-2 rounded-full bg-crimson-neon animate-ping"></span>
+              03 // DIAGNOSTIC SANDBOX
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase">
+              NEURAL SYNC &amp; COMPATIBILITY SIMULATOR
+            </h2>
+          </div>
+          <p class="text-titanium text-sm max-w-md">
+            Configure your target cybernetic loadout and overclock frequency to calculate real-time synaptic stability, reactor draw, and humanity retention.
+          </p>
+        </div>
+
+        <!-- Simulator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- Left Controls: Augmentation Toggles & Neural Load Slider (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="font-mono text-xs text-cyan-cyber tracking-wider uppercase">
+              STEP 01 // SELECT AUGMENTATION MODULES
+            </div>
+
+            <!-- Toggle Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Toggle 1 -->
+              <label class="sim-toggle-card cursor-pointer rounded-lg border border-cyan-cyber bg-cyan-cyber/10 p-4 flex items-start justify-between transition select-none">
+                <div class="pr-3">
+                  <div class="font-display font-bold text-sm text-white">Neural Lace v4.2</div>
+                  <div class="font-mono text-[11px] text-cyan-cyber mt-1">+145 mW // -8% Humanity</div>
+                </div>
+                <input type="checkbox" class="aug-checkbox sr-only" data-power="145" data-humanity="8" data-strain="14" checked onchange="updateSimulator()" />
+                <div class="toggle-indicator w-10 h-5 rounded-full bg-cyan-cyber relative transition">
+                  <span class="dot absolute top-0.5 left-5 w-4 h-4 rounded-full bg-obsidian transition-all"></span>
+                </div>
+              </label>
+
+              <!-- Toggle 2 -->
+              <label class="sim-toggle-card cursor-pointer rounded-lg border border-cyan-cyber bg-cyan-cyber/10 p-4 flex items-start justify-between transition select-none">
+                <div class="pr-3">
+                  <div class="font-display font-bold text-sm text-white">Kiro-Optic HUD Eyes</div>
+                  <div class="font-mono text-[11px] text-cyan-cyber mt-1">+95 mW // -6% Humanity</div>
+                </div>
+                <input type="checkbox" class="aug-checkbox sr-only" data-power="95" data-humanity="6" data-strain="10" checked onchange="updateSimulator()" />
+                <div class="toggle-indicator w-10 h-5 rounded-full bg-cyan-cyber relative transition">
+                  <span class="dot absolute top-0.5 left-5 w-4 h-4 rounded-full bg-obsidian transition-all"></span>
+                </div>
+              </label>
+
+              <!-- Toggle 3 -->
+              <label class="sim-toggle-card cursor-pointer rounded-lg border border-titanium/25 bg-obsidian/60 p-4 flex items-start justify-between transition select-none">
+                <div class="pr-3">
+                  <div class="font-display font-bold text-sm text-white">Titan Kinetic Limbs (x2)</div>
+                  <div class="font-mono text-[11px] text-titanium mt-1">+310 mW // -18% Humanity</div>
+                </div>
+                <input type="checkbox" class="aug-checkbox sr-only" data-power="310" data-humanity="18" data-strain="22" onchange="updateSimulator()" />
+                <div class="toggle-indicator w-10 h-5 rounded-full bg-titanium/30 relative transition">
+                  <span class="dot absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-chrome transition-all"></span>
+                </div>
+              </label>
+
+              <!-- Toggle 4 -->
+              <label class="sim-toggle-card cursor-pointer rounded-lg border border-titanium/25 bg-obsidian/60 p-4 flex items-start justify-between transition select-none">
+                <div class="pr-3">
+                  <div class="font-display font-bold text-sm text-white">Aegis Sub-Dermal Armor</div>
+                  <div class="font-mono text-[11px] text-titanium mt-1">+80 mW // -14% Humanity</div>
+                </div>
+                <input type="checkbox" class="aug-checkbox sr-only" data-power="80" data-humanity="14" data-strain="15" onchange="updateSimulator()" />
+                <div class="toggle-indicator w-10 h-5 rounded-full bg-titanium/30 relative transition">
+                  <span class="dot absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-chrome transition-all"></span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Sliders -->
+            <div class="space-y-5 pt-4 border-t border-titanium/15">
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-2">
+                  <span class="text-chrome uppercase">STEP 02 // SYNAPTIC OVERCLOCK FREQUENCY</span>
+                  <span id="overclock-val" class="text-cyan-cyber font-bold">1.40 GHz (OPTIMAL)</span>
+                </div>
+                <input id="overclock-slider" type="range" min="100" max="300" value="140" class="cyber-slider w-full" oninput="updateSimulator()" />
+                <div class="flex justify-between font-mono text-[10px] text-titanium mt-1">
+                  <span>1.0 GHz (SAFE)</span>
+                  <span>2.0 GHz (COMBAT)</span>
+                  <span>3.0 GHz (OVERDRIVE)</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-2">
+                  <span class="text-chrome uppercase">STEP 03 // NEURO-STABILIZER SUPPRESSANT DOSE</span>
+                  <span id="suppressant-val" class="text-cyan-cyber font-bold">65%</span>
+                </div>
+                <input id="suppressant-slider" type="range" min="0" max="100" value="65" class="cyber-slider w-full" oninput="updateSimulator()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Readout: Live Gauges & Status Diagnostics (5 cols) -->
+          <div class="lg:col-span-5 bg-obsidian/90 border border-cyan-cyber/30 rounded-xl p-6 space-y-6">
+            <div class="flex items-center justify-between border-b border-titanium/20 pb-3">
+              <span class="font-mono text-xs text-titanium">TELEMETRY // LIVE OUTPUT</span>
+              <span id="sim-status-badge" class="px-2.5 py-0.5 rounded font-mono text-[11px] font-bold bg-cyan-cyber/15 text-cyan-cyber border border-cyan-cyber/40">
+                SYNC STABLE
+              </span>
+            </div>
+
+            <!-- Gauge 1: Synaptic Stability -->
+            <div>
+              <div class="flex justify-between items-end mb-1.5">
+                <span class="font-mono text-xs text-chrome">SYNAPTIC STABILITY</span>
+                <span id="stability-readout" class="font-display font-bold text-2xl text-cyan-cyber">92%</span>
+              </div>
+              <div class="w-full h-3 bg-panel rounded-full overflow-hidden border border-titanium/20">
+                <div id="stability-bar" class="h-full bg-gradient-to-r from-cyan-cyber to-emerald-400 transition-all duration-300" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <!-- Gauge 2: Humanity Index -->
+            <div>
+              <div class="flex justify-between items-end mb-1.5">
+                <span class="font-mono text-xs text-chrome">HUMANITY INDEX</span>
+                <span id="humanity-readout" class="font-display font-bold text-2xl text-white">86%</span>
+              </div>
+              <div class="w-full h-3 bg-panel rounded-full overflow-hidden border border-titanium/20">
+                <div id="humanity-bar" class="h-full bg-gradient-to-r from-indigo-500 via-cyan-cyber to-white transition-all duration-300" style="width: 86%;"></div>
+              </div>
+            </div>
+
+            <!-- Gauge 3: Power Consumption (mW) -->
+            <div>
+              <div class="flex justify-between items-end mb-1.5">
+                <span class="font-mono text-xs text-chrome">BIO-REACTOR DRAW</span>
+                <span id="power-readout" class="font-display font-bold text-2xl text-crimson-neon">336 <span class="text-xs font-mono text-titanium">/ 1200 mW</span></span>
+              </div>
+              <div class="w-full h-3 bg-panel rounded-full overflow-hidden border border-titanium/20">
+                <div id="power-bar" class="h-full bg-gradient-to-r from-cyan-cyber via-amber-400 to-crimson-neon transition-all duration-300" style="width: 28%;"></div>
+              </div>
+            </div>
+
+            <!-- Diagnostic Advisory Box -->
+            <div id="sim-advisory" class="p-3.5 rounded-lg bg-cyan-cyber/5 border border-cyan-cyber/25 font-mono text-xs text-titanium leading-relaxed">
+              &gt; DIAGNOSTIC: Neural pathways operating within nominal parameters. Zero cyber-psychosis risk detected.
+            </div>
+
+            <button onclick="openLinkModal()" class="w-full clip-cyber-btn bg-cyan-cyber hover:bg-white text-obsidian font-display font-bold text-xs tracking-widest py-3.5 transition uppercase">
+              LOCK CONFIGURATION &amp; BOOK IMPLANT
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FUTURISTIC HUD FOOTER -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-cyan-cyber/20 bg-obsidian/95 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-titanium/15">
+
+        <!-- Col 1: Brand & Diagnostics (5 cols) -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="font-display font-bold text-xl text-white tracking-wider">
+            AETHER <span class="text-cyan-cyber">//</span> SYNAPSE
+          </div>
+          <p class="text-titanium text-sm max-w-sm leading-relaxed">
+            Pioneering post-biological human augmentation since 2084. ISO-9099 Neural Safety Certified across Neo-Tokyo, Zurich, and New Angeles.
+          </p>
+          <div class="font-mono text-xs text-cyan-cyber flex items-center gap-2 pt-1">
+            <span class="w-2 h-2 rounded-full bg-cyan-cyber animate-pulse"></span>
+            ALL QUANTUM RELAYS OPERATIONAL // 99.999% UPTIME
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links (3 cols) -->
+        <div class="md:col-span-3 space-y-3 font-mono text-xs">
+          <div class="text-white font-bold tracking-widest uppercase mb-3">SYSTEM_DIRECTORY</div>
+          <ul class="space-y-2.5 text-titanium">
+            <li><a href="#blueprint" class="hover:text-cyan-cyber transition">01 // ANATOMY INSPECTOR</a></li>
+            <li><a href="#modules" class="hover:text-cyan-cyber transition">02 // HARDWARE CATALOG</a></li>
+            <li><a href="#simulator" class="hover:text-cyan-cyber transition">03 // NEURAL SIMULATOR</a></li>
+            <li><button onclick="openLinkModal()" class="hover:text-crimson-neon transition uppercase">04 // CLINIC APPOINTMENT</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Encrypted Transmission Signup (4 cols) -->
+        <div class="md:col-span-4 space-y-3">
+          <div class="font-mono text-xs text-white font-bold tracking-widest uppercase">
+            ENCRYPTED FIRMWARE DISPATCH
+          </div>
+          <p class="text-titanium text-xs leading-relaxed">
+            Receive encrypted patch notes, clinical trial invites, and neural firmware advisories.
+          </p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input type="email" required placeholder="ENTER_NEURAL_ID@DOMAIN.NET" class="flex-1 bg-panel border border-cyan-cyber/30 focus:border-cyan-cyber rounded px-3.5 py-2.5 font-mono text-xs text-white placeholder-titanium/50 outline-none" />
+            <button type="submit" class="clip-cyber-btn bg-cyan-cyber hover:bg-white text-obsidian font-display font-bold text-xs tracking-wider px-5 py-2.5 transition uppercase shrink-0">
+              TRANSMIT
+            </button>
+          </form>
+          <div id="newsletter-feedback" class="hidden font-mono text-[11px] text-cyan-cyber pt-1"></div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Coordinates -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-titanium/70">
+        <div>© 2089 AETHER // SYNAPSE DYNAMICS. ALL NEURAL RIGHTS RESERVED.</div>
+        <div>SEC-PROTOCOL: SHA-512 // BUILD 2089.12.02</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODAL (NO ALERT() USED — CUSTOM HUD DIALOG) -->
+  <!-- ===================================================================== -->
+  <div id="hud-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="hud-card clip-cyber max-w-lg w-full p-6 sm:p-8 border-cyan-cyber shadow-[0_0_50px_rgba(0,243,255,0.25)] relative">
+      <button onclick="closeHudModal()" aria-label="Close Modal" class="absolute top-4 right-4 text-titanium hover:text-crimson-neon font-mono text-sm p-2">
+        [ESC / X]
+      </button>
+
+      <div id="modal-tag" class="font-mono text-xs text-cyan-cyber tracking-widest uppercase mb-1">
+        DIRECT NEURAL UPLINK
+      </div>
+      <h3 id="modal-title" class="font-display font-bold text-2xl text-white uppercase">
+        INITIALIZE CONSULTATION
+      </h3>
+      <p id="modal-body" class="text-titanium text-sm mt-3 leading-relaxed">
+        Submit your biometric signature to reserve a sub-dermal installation slot at your nearest AETHER // SYNAPSE surgical suite.
+      </p>
+
+      <!-- Dynamic Specs Container (shown when inspecting a module) -->
+      <div id="modal-specs" class="hidden mt-4 p-4 rounded bg-obsidian/90 border border-cyan-cyber/25 font-mono text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-titanium">POWER CONSUMPTION:</span>
+          <span id="modal-spec-power" class="text-cyan-cyber font-bold">145 mW</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-titanium">BIO-COMPATIBILITY:</span>
+          <span id="modal-spec-compat" class="text-emerald-400 font-bold">99.98%</span>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <form id="modal-form" onsubmit="handleBookingSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block font-mono text-[11px] text-titanium uppercase mb-1">SUBJECT DESIGNATION / NAME</label>
+          <input type="text" required placeholder="e.g. K. VANCE // UNIT-7" class="w-full bg-obsidian border border-titanium/30 focus:border-cyan-cyber rounded px-3.5 py-2.5 font-mono text-xs text-white outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-[11px] text-titanium uppercase mb-1">ENCRYPTED COMMS CHANNEL (EMAIL)</label>
+          <input type="email" required placeholder="vance@synapse-net.io" class="w-full bg-obsidian border border-titanium/30 focus:border-cyan-cyber rounded px-3.5 py-2.5 font-mono text-xs text-white outline-none" />
+        </div>
+        <button type="submit" class="w-full clip-cyber-btn bg-cyan-cyber hover:bg-white text-obsidian font-display font-bold text-xs tracking-widest py-3.5 transition uppercase">
+          CONFIRM NEURAL HANDSHAKE
+        </button>
+      </form>
+
+      <div id="modal-success" class="hidden mt-5 p-4 rounded bg-cyan-cyber/10 border border-cyan-cyber text-cyan-cyber font-mono text-xs leading-relaxed">
+        &gt; HANDSHAKE VERIFIED. Encrypted surgical dossier dispatched to your neural relay.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: CANVAS NEURAL MESH, TELEMETRY, INSPECTOR & SIMULATOR -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. LIVE HUD CLOCK
+    function updateHudClock() {
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      const desktopClock = document.getElementById('hud-clock');
+      const mobileClock = document.getElementById('mobile-hud-clock');
+      if (desktopClock) desktopClock.textContent = timeStr;
+      if (mobileClock) mobileClock.textContent = timeStr + ' UTC';
+    }
+    setInterval(updateHudClock, 1000);
+    updateHudClock();
+
+    // 2. MOBILE MENU TOGGLE
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 3. INTERACTIVE CYBERNETIC ANATOMY INSPECTOR
+    const anatomyData = {
+      neural: {
+        code: 'NODE // NRL-04',
+        status: 'ACTIVE',
+        title: 'NEURAL LACE v4.2',
+        desc: 'Direct cortical-mesh transceiver enabling sub-millisecond cognitive acceleration and encrypted cloud memory backup.',
+        power: '145 mW',
+        load: '18.4%',
+        material: 'Graphene-Gold'
+      },
+      optics: {
+        code: 'NODE // OPT-01',
+        status: 'CALIBRATED',
+        title: 'OPTICAL HUD CORTEX',
+        desc: 'Multi-spectrum retinal replacement with 40x optical zoom, thermal imaging, and real-time ballistic trajectory overlay.',
+        power: '95 mW',
+        load: '12.1%',
+        material: 'Sapphire-Carbon'
+      },
+      chassis: {
+        code: 'NODE // CHS-09',
+        status: 'REINFORCED',
+        title: 'TITANIUM SUB-DERMAL CHASSIS',
+        desc: 'Hexagonal Grade-V titanium sub-dermal armor weave paired with an integrated micro-fusion bio-capacitor.',
+        power: '80 mW',
+        load: '09.5%',
+        material: 'Ti-6Al-4V Weave'
+      },
+      actuators: {
+        code: 'NODE // ACT-07',
+        status: 'PRIMED',
+        title: 'KINETIC REFLEX ACTUATORS',
+        desc: 'Electro-active myomer synthetic muscle fibers boosting limb torque by 450% with zero neural latency.',
+        power: '310 mW',
+        load: '24.8%',
+        material: 'Carbon Myomer'
+      }
+    };
+
+    function selectAnatomyNode(key) {
+      const data = anatomyData[key];
+      if (!data) return;
+
+      document.getElementById('node-code').textContent = data.code;
+      document.getElementById('node-status').textContent = data.status;
+      document.getElementById('node-title').textContent = data.title;
+      document.getElementById('node-desc').textContent = data.desc;
+      document.getElementById('node-power').textContent = data.power;
+      document.getElementById('node-load').textContent = data.load;
+      document.getElementById('node-material').textContent = data.material;
+
+      // Update active pill styling
+      document.querySelectorAll('.node-pill-btn').forEach(btn => {
+        btn.classList.remove('border-crimson-neon', 'bg-crimson-neon/20', 'text-white');
+        btn.classList.add('border-titanium/25', 'text-titanium');
+      });
+      const activeBtn = document.getElementById(`btn-node-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-titanium/25', 'text-titanium');
+        activeBtn.classList.add('border-crimson-neon', 'bg-crimson-neon/20', 'text-white');
+      }
+    }
+
+    // 4. INTERACTIVE NEURAL SYNC & COMPATIBILITY SIMULATOR
+    function updateSimulator() {
+      const checkboxes = document.querySelectorAll('.aug-checkbox');
+      const overclock = parseInt(document.getElementById('overclock-slider').value, 10); // 100 - 300
+      const suppressant = parseInt(document.getElementById('suppressant-slider').value, 10); // 0 - 100
+
+      let basePower = 40; // Baseline neural bridge
+      let humanityLoss = 0;
+      let totalStrain = 5;
+
+      checkboxes.forEach(cb => {
+        const card = cb.closest('.sim-toggle-card');
+        const indicator = card.querySelector('.toggle-indicator');
+        const dot = card.querySelector('.dot');
+
+        if (cb.checked) {
+          basePower += parseInt(cb.dataset.power, 10);
+          humanityLoss += parseInt(cb.dataset.humanity, 10);
+          totalStrain += parseInt(cb.dataset.strain, 10);
+
+          card.classList.remove('border-titanium/25', 'bg-obsidian/60');
+          card.classList.add('border-cyan-cyber', 'bg-cyan-cyber/10');
+          indicator.classList.remove('bg-titanium/30');
+          indicator.classList.add('bg-cyan-cyber');
+          dot.classList.remove('left-0.5', 'bg-chrome');
+          dot.classList.add('left-5', 'bg-obsidian');
+        } else {
+          card.classList.add('border-titanium/25', 'bg-obsidian/60');
+          card.classList.remove('border-cyan-cyber', 'bg-cyan-cyber/10');
+          indicator.classList.add('bg-titanium/30');
+          indicator.classList.remove('bg-cyan-cyber');
+          dot.classList.add('left-0.5', 'bg-chrome');
+          dot.classList.remove('left-5', 'bg-obsidian');
+        }
+      });
+
+      // Overclock multiplier calculations
+      const ghz = (overclock / 100).toFixed(2);
+      const overclockLabel = overclock <= 160 ? 'OPTIMAL' : overclock <= 230 ? 'COMBAT' : 'OVERDRIVE';
+      document.getElementById('overclock-val').textContent = `${ghz} GHz (${overclockLabel})`;
+      document.getElementById('suppressant-val').textContent = `${suppressant}%`;
+
+      const totalPower = Math.round(basePower * (overclock / 100));
+      const humanityIndex = Math.max(12, Math.min(100, 100 - humanityLoss - Math.round((overclock - 100) * 0.06)));
+
+      // Stability calculation boosted by neuro-suppressant
+      const rawInstability = totalStrain + (overclock - 100) * 0.28 - suppressant * 0.35;
+      const stability = Math.max(18, Math.min(100, Math.round(100 - Math.max(0, rawInstability))));
+
+      // Update UI Readouts
+      document.getElementById('stability-readout').textContent = `${stability}%`;
+      document.getElementById('stability-bar').style.width = `${stability}%`;
+
+      document.getElementById('humanity-readout').textContent = `${humanityIndex}%`;
+      document.getElementById('humanity-bar').style.width = `${humanityIndex}%`;
+
+      document.getElementById('power-readout').innerHTML = `${totalPower} <span class="text-xs font-mono text-titanium">/ 1200 mW</span>`;
+      const powerPct = Math.min(100, Math.round((totalPower / 1200) * 100));
+      document.getElementById('power-bar').style.width = `${powerPct}%`;
+
+      // Status Badge & Advisory Feedback
+      const badge = document.getElementById('sim-status-badge');
+      const advisory = document.getElementById('sim-advisory');
+      const stabReadout = document.getElementById('stability-readout');
+
+      if (stability >= 75 && totalPower <= 1050) {
+        badge.textContent = 'SYNC STABLE';
+        badge.className = 'px-2.5 py-0.5 rounded font-mono text-[11px] font-bold bg-cyan-cyber/15 text-cyan-cyber border border-cyan-cyber/40';
+        stabReadout.className = 'font-display font-bold text-2xl text-cyan-cyber';
+        advisory.className = 'p-3.5 rounded-lg bg-cyan-cyber/5 border border-cyan-cyber/25 font-mono text-xs text-titanium leading-relaxed';
+        advisory.textContent = '> DIAGNOSTIC: Neural pathways operating within nominal parameters. Zero cyber-psychosis risk detected.';
+      } else if (stability >= 45) {
+        badge.textContent = 'ELEVATED LOAD';
+        badge.className = 'px-2.5 py-0.5 rounded font-mono text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/40';
+        stabReadout.className = 'font-display font-bold text-2xl text-amber-300';
+        advisory.className = 'p-3.5 rounded-lg bg-amber-400/5 border border-amber-400/30 font-mono text-xs text-amber-200/90 leading-relaxed';
+        advisory.textContent = '> ADVISORY: Mild synaptic jitter detected under overclock. Increase Neuro-Stabilizer dose before combat deployment.';
+      } else {
+        badge.textContent = 'CRITICAL STRAIN';
+        badge.className = 'px-2.5 py-0.5 rounded font-mono text-[11px] font-bold bg-crimson-neon/20 text-crimson-neon border border-crimson-neon';
+        stabReadout.className = 'font-display font-bold text-2xl text-crimson-neon';
+        advisory.className = 'p-3.5 rounded-lg bg-crimson-neon/10 border border-crimson-neon/40 font-mono text-xs text-crimson-neon leading-relaxed';
+        advisory.textContent = '> WARNING: Severe neural feedback loop! Reduce overclock frequency or increase suppressant to prevent synaptic burnout.';
+      }
+    }
+
+    // 5. CUSTOM HUD MODAL LOGIC
+    const hudModal = document.getElementById('hud-modal');
+
+    function openLinkModal() {
+      document.getElementById('modal-tag').textContent = 'DIRECT NEURAL UPLINK';
+      document.getElementById('modal-title').textContent = 'INITIALIZE CONSULTATION';
+      document.getElementById('modal-body').textContent = 'Submit your biometric signature to reserve a sub-dermal installation slot at your nearest AETHER // SYNAPSE surgical suite.';
+      document.getElementById('modal-specs').classList.add('hidden');
+      document.getElementById('modal-form').classList.remove('hidden');
+      document.getElementById('modal-success').classList.add('hidden');
+
+      hudModal.classList.remove('hidden');
+      hudModal.classList.add('flex');
+    }
+
+    function openModuleDetail(title, code, desc, power, compat) {
+      document.getElementById('modal-tag').textContent = `SPEC SHEET // ${code}`;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = desc;
+      document.getElementById('modal-spec-power').textContent = power;
+      document.getElementById('modal-spec-compat').textContent = compat;
+
+      document.getElementById('modal-specs').classList.remove('hidden');
+      document.getElementById('modal-form').classList.remove('hidden');
+      document.getElementById('modal-success').classList.add('hidden');
+
+      hudModal.classList.remove('hidden');
+      hudModal.classList.add('flex');
+    }
+
+    function closeHudModal() {
+      hudModal.classList.add('hidden');
+      hudModal.classList.remove('flex');
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      document.getElementById('modal-form').classList.add('hidden');
+      document.getElementById('modal-success').classList.remove('hidden');
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById('newsletter-feedback');
+      fb.textContent = '> TRANSMISSION ENCRYPTED. Node registered for firmware updates.';
+      fb.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Close modal on Escape key or backdrop click
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeHudModal();
+    });
+    hudModal.addEventListener('click', (e) => {
+      if (e.target === hudModal) closeHudModal();
+    });
+
+    // 6. INTERACTIVE HTML5 CANVAS: NEURAL NETWORK & DATA PULSES
+    window.onload = function () {
+      updateSimulator();
+
+      const canvas = document.getElementById('neural-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const mouse = { x: -9999, y: -9999, radius: 170 };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          mouse.x = e.touches[0].clientX;
+          mouse.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        initNodes();
+      });
+
+      let nodes = [];
+      let pulses = [];
+
+      function initNodes() {
+        nodes = [];
+        const count = Math.min(75, Math.floor((width * height) / 18000));
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            radius: Math.random() * 1.8 + 1,
+            isCrimson: Math.random() > 0.82
+          });
+        }
+      }
+
+      initNodes();
+
+      function animateNeuralMesh() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Update and draw nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Subtle mouse repulsion/attraction synergy
+          const dxMouse = mouse.x - n.x;
+          const dyMouse = mouse.y - n.y;
+          const distMouse = Math.hypot(dxMouse, dyMouse);
+
+          if (distMouse < mouse.radius) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            const alpha = (1 - distMouse / mouse.radius) * 0.35;
+            ctx.strokeStyle = `rgba(0, 243, 255, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          // Draw node point
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fillStyle = n.isCrimson ? 'rgba(255, 0, 60, 0.7)' : 'rgba(0, 243, 255, 0.65)';
+          ctx.fill();
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const n2 = nodes[j];
+            const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(n2.x, n2.y);
+              const lineAlpha = (1 - dist / 135) * 0.16;
+              ctx.strokeStyle = `rgba(0, 243, 255, ${lineAlpha})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+
+              // Occasionally spawn a data pulse traveling along a connection
+              if (pulses.length < 18 && Math.random() < 0.0006) {
+                pulses.push({
+                  x1: n.x,
+                  y1: n.y,
+                  x2: n2.x,
+                  y2: n2.y,
+                  progress: 0,
+                  speed: 0.02 + Math.random() * 0.025,
+                  color: Math.random() > 0.3 ? '#00F3FF' : '#FF003C'
+                });
+              }
+            }
+          }
+        }
+
+        // Render traveling synaptic data pulses
+        for (let p = pulses.length - 1; p >= 0; p--) {
+          const pulse = pulses[p];
+          pulse.progress += pulse.speed;
+          if (pulse.progress >= 1) {
+            pulses.splice(p, 1);
+            continue;
+          }
+          const px = pulse.x1 + (pulse.x2 - pulse.x1) * pulse.progress;
+          const py = pulse.y1 + (pulse.y2 - pulse.y1) * pulse.progress;
+
+          ctx.beginPath();
+          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = pulse.color;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateNeuralMesh);
+      }
+
+      animateNeuralMesh();
+    };
+  </script>
+</body>
+</html>
